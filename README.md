@@ -59,7 +59,6 @@ EfficientNetB3 was deployed for the best accuracy and macro-F1. MobileNetV3Large
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
-├── test_api.py            # Optional: test the API from the terminal
 ├── .env.example
 ├── .dockerignore
 ├── .gitignore
