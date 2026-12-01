@@ -130,6 +130,4 @@ curl -X POST "http://localhost:8000/predict" -F "file=@sample.jpg"
 - Max upload size: 10 MB. Supported: JPEG, PNG, BMP, WebP.
 - Runs on CPU (`tensorflow-cpu`). First start takes longer because the model is downloaded.
 
-## 📄 License
 
-MIT (or your preferred license).
