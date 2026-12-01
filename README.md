@@ -1,7 +1,13 @@
 # 🦷 OralCare AI: Oral Disease Classification (FastAPI + Docker)
 
 A web app and REST API that classifies oral photos into **6 conditions** using a fine-tuned **EfficientNetB3**. Built with **FastAPI**, packaged with **Docker**, and served with a clean browser UI.
+## Demo
 
+> 🎬 **Demo video goes here.**
+![Demo](assets/demo.mp4)
+---
+
+## Screenshot
 ![App screenshot](docs/app.png)
 
 > ⚠️ **Disclaimer:** This project is for educational and research purposes only. It is **not** a medical device and does not provide a medical diagnosis. Always consult a qualified dentist or physician.
