@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: oral-disease-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_DRIVE_ID=${MODEL_DRIVE_ID}
+    volumes:
+      # بيحفظ الموديل عشان ميتنزلش تاني كل مرة
+      - model_cache:/app/models
+    restart: unless-stopped
+
+volumes:
+  model_cache:
