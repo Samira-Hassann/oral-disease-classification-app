@@ -56,6 +56,9 @@ EfficientNetB3 was deployed for the best accuracy and macro-F1. MobileNetV3Large
 │   ├── model_loader.py    # Model download (Drive) and loading
 │   └── static/
 │       └── index.html     # Web UI
+├── docs/
+│   ├── app.png
+│   └── oral-disease-classification-app-demo.mp4
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
