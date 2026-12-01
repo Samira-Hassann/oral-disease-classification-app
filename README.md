@@ -1,111 +1,114 @@
-# 🦷 Oral Disease Classification — FastAPI + Docker
+# 🦷 OralCare AI: Oral Disease Classification (FastAPI + Docker)
 
-Deep-learning API that classifies oral images into **6 conditions** using a fine-tuned **EfficientNetB3**, served with **FastAPI** and packaged with **Docker**.
+A web app and REST API that classifies oral photos into **6 conditions** using a fine-tuned **EfficientNetB3**. Built with **FastAPI**, packaged with **Docker**, and served with a clean browser UI.
 
-> ⚠️ **Disclaimer:** This project is for educational and research purposes only. It is **not** a medical device and must not be used for diagnosis. Always consult a qualified dentist or physician.
+![App screenshot](docs/screenshot.png)
 
-## 📓 Training Notebook
+> ⚠️ **Disclaimer:** This project is for educational and research purposes only. It is **not** a medical device and does not provide a medical diagnosis. Always consult a qualified dentist or physician.
 
-The full pipeline (data cleaning, EDA, training and evaluation of 4 models) is in the notebook:
+## 🔗 Links
 
-👉 **[Open the notebook](https://www.kaggle.com/code/samoura/oral-diseases-classification)**
+| Resource | Link |
+|---|---|
+| 📓 Training notebook (Kaggle) | [oral-diseases-classification](https://www.kaggle.com/code/samoura/oral-diseases-classification) |
+| 🧠 Trained model (Google Drive) | [EfficientNetB3_best.keras](https://drive.google.com/file/d/1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5/view?usp=sharing) |
+| 🗂️ Dataset (Kaggle) | [Oral Diseases](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) |
 
-## 🧠 Model
+## ✨ Features
 
-Download the trained model (`EfficientNetB3_best.keras`):
+- Upload a photo (click or drag and drop) and get the predicted condition with a confidence score
+- Probability for every class, plus a short explanation of the detected condition
+- Low-confidence warning when the model is unsure
+- REST API with automatic Swagger docs at `/docs`
+- One-command Docker deployment (the model downloads itself on first start)
 
-👉 **[Google Drive link](https://drive.google.com/file/d/1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5/view?usp=sharing)**
-
-The API downloads it automatically on first start using `1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5`.
-
-**Classes:** `Calculus`, `Caries`, `Gingivitis`, `Mouth Ulcer`, `Tooth Discoloration`, `hypodontia`
+**Classes:** Calculus, Caries (cavity), Gingivitis, Mouth Ulcer, Tooth Discoloration, Hypodontia
 
 ## 🔬 What was done in the notebook
 
-1. **Dataset:** [Oral Diseases (Kaggle)](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) — 13,862 images initially. Excluded the YOLO-annotated folder and merged `Data caries` into `Caries` → 6 classes, 12,320 images.
-2. **EDA:** class distribution, sample inspection, image sizes, aspect ratio, brightness, contrast, and blur analysis; corrupted-image check (0 found); RGB/RGBA modes.
-3. **Duplicate & label-conflict removal:**
-   - MD5 hash: removed 1,256 same-class duplicates and 800 rows with conflicting labels across classes.
+1. **Dataset:** 13,862 images initially. Excluded the YOLO-annotated folder and merged `Data caries` into `Caries`, leaving 6 classes and 12,320 images.
+2. **EDA:** class distribution, sample inspection, image size, aspect ratio, brightness, contrast and blur analysis, corrupted-image check (0 found), and RGB/RGBA modes.
+3. **Duplicate and label-conflict removal:**
+   - MD5 hash: removed 1,256 same-class duplicates and 800 rows whose identical images carried different labels.
    - Perceptual hash (pHash): removed 353 more near-duplicates and 4 conflicting rows.
-   - Final clean dataset: **9,907 images**.
-4. **Split (stratified):** Train 7,132 / Val 793 / Test 1,982. Balanced `class_weight` used to handle class imbalance (Calculus is the minority).
-5. **Models trained & compared:** Custom CNN, EfficientNetB3, ConvNeXtTiny, MobileNetV3Large.
+   - Final clean dataset: **9,907 images** (about 20% of the original data was duplicated or mislabeled).
+4. **Stratified split:** Train 7,132, Validation 793, Test 1,982. Balanced `class_weight` was used because Calculus is the minority class.
+5. **Four models trained and compared:** Custom CNN, EfficientNetB3, ConvNeXtTiny and MobileNetV3Large.
 
 ### Results (test set)
 
-| Model | Test Acc | Macro Precision | Macro Recall | Macro F1 | CPU Latency (ms) | Size (MB) |
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 | CPU latency (ms) | Size (MB) |
 |---|---|---|---|---|---|---|
 | Custom CNN | 0.9717 | 0.9671 | 0.9489 | 0.9575 | 942.73 | 81.62 |
 | **EfficientNetB3 (deployed)** | **0.9813** | **0.9744** | **0.9695** | **0.9719** | 755.61 | 200.09 |
 | ConvNeXtTiny | 0.9778 | 0.9684 | 0.9580 | 0.9626 | 2804.96 | 364.63 |
 | MobileNetV3Large | 0.9687 | 0.9589 | 0.9403 | 0.9482 | 230.46 | 40.84 |
 
-EfficientNetB3 was chosen for deployment because it has the best accuracy and macro-F1, with reasonable CPU latency.
+EfficientNetB3 was deployed for the best accuracy and macro-F1. MobileNetV3Large is the better choice if CPU speed matters more than the last point of accuracy.
 
-## 🗂️ Project Structure
+## 🗂️ Project structure
 
 ```
 .
 ├── app/
 │   ├── __init__.py
-│   ├── main.py            # FastAPI app & endpoints
-│   └── model_loader.py    # Model download (Drive) + loading
+│   ├── main.py            # FastAPI app and endpoints
+│   ├── model_loader.py    # Model download (Drive) and loading
+│   └── static/
+│       └── index.html     # Web UI
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
-├── test_api.py
+├── test_api.py            # Optional: test the API from the terminal
 ├── .env.example
+├── .dockerignore
+├── .gitignore
 └── README.md
 ```
 
 ## 🚀 Run with Docker
 
-1. **Clone**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/oral-disease-api.git
-   cd oral-disease-api
-   ```
-2. **Set your Drive file ID**
-   ```bash
-   cp .env.example .env
-   # edit .env  ->  MODEL_DRIVE_ID=<your file id>
-   ```
-   > The Drive file must be shared as **"Anyone with the link – Viewer"**.
-3. **Build & run**
-   ```bash
-   docker compose up --build
-   ```
-4. Open the interactive docs: **http://localhost:8000/docs**
+```bash
+git clone https://github.com/Samira-Hassann/oral-disease-classification-app.git
+cd oral-disease-classification-app
+docker compose up --build
+```
 
-Or without compose:
+Open **http://localhost:8000**. The first start downloads the model (about 200 MB) from Google Drive, then it is cached in a Docker volume.
+
+To use your own model, copy `.env.example` to `.env` and set `MODEL_DRIVE_ID` to your Drive file ID. The Drive file must be shared as "Anyone with the link".
+
+Without compose:
 ```bash
 docker build -t oral-disease-api .
-docker run -p 8000:8000 -e MODEL_DRIVE_ID=<your file id> oral-disease-api
+docker run -p 8000:8000 oral-disease-api
 ```
 
 ## 💻 Run locally (without Docker)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-export MODEL_DRIVE_ID=<1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5>
 uvicorn app.main:app --reload
 ```
+
+To use a model file you already have, set `MODEL_PATH` to its location before starting (for example `export MODEL_PATH=/path/to/EfficientNetB3_best.keras`; on Windows PowerShell: `$env:MODEL_PATH = "D:\path\EfficientNetB3_best.keras"`).
 
 ## 📡 API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | API info and class list |
+| GET | `/` | Web UI |
+| GET | `/api` | API info and class list |
 | GET | `/health` | Health check |
 | POST | `/predict` | Upload an image, get the predicted class |
+| GET | `/docs` | Interactive Swagger docs |
 
-**Example:**
 ```bash
 curl -X POST "http://localhost:8000/predict" -F "file=@sample.jpg"
 ```
 
-**Response:**
 ```json
 {
   "predicted_class": "Caries",
@@ -126,8 +129,10 @@ curl -X POST "http://localhost:8000/predict" -F "file=@sample.jpg"
 
 ## ⚙️ Notes
 
-- Input: 224×224 RGB. Images are converted to RGB (handles RGBA), resized, and passed as 0–255 floats (EfficientNet's preprocessing is built into the model).
-- Max upload size: 10 MB. Supported: JPEG, PNG, BMP, WebP.
-- Runs on CPU (`tensorflow-cpu`). First start takes longer because the model is downloaded.
+- Input is 224×224 RGB. Images are converted to RGB, resized, and passed as 0–255 floats (EfficientNet's preprocessing is part of the model).
+- Max upload size is 10 MB. Supported formats: JPEG, PNG, BMP, WebP.
+- Runs on CPU with `tensorflow-cpu`.
 
+## 👩‍💻 Author
 
+**Samira Hassan**: [GitHub](https://github.com/Samira-Hassann)
