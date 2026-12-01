@@ -5,9 +5,10 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - MODEL_DRIVE_ID=${MODEL_DRIVE_ID}
+      # Uses the project's model by default. Set MODEL_DRIVE_ID in .env to use your own.
+      - MODEL_DRIVE_ID=${MODEL_DRIVE_ID:-1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5}
     volumes:
-      # بيحفظ الموديل عشان ميتنزلش تاني كل مرة
+      # keeps the downloaded model so it is not fetched on every start
       - model_cache:/app/models
     restart: unless-stopped
 
