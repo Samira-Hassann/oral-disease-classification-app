@@ -8,15 +8,15 @@ Deep-learning API that classifies oral images into **6 conditions** using a fine
 
 The full pipeline (data cleaning, EDA, training and evaluation of 4 models) is in the notebook:
 
-👉 **[Open the notebook](PUT_NOTEBOOK_LINK_HERE)**
+👉 **[Open the notebook](https://www.kaggle.com/code/samoura/oral-diseases-classification)**
 
 ## 🧠 Model
 
 Download the trained model (`EfficientNetB3_best.keras`):
 
-👉 **[Google Drive link](https://drive.google.com/file/d/PUT_YOUR_DRIVE_FILE_ID_HERE/view?usp=sharing)**
+👉 **[Google Drive link](https://drive.google.com/file/d/1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5/view?usp=sharing)**
 
-The API downloads it automatically on first start using `MODEL_DRIVE_ID`.
+The API downloads it automatically on first start using `1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5`.
 
 **Classes:** `Calculus`, `Caries`, `Gingivitis`, `Mouth Ulcer`, `Tooth Discoloration`, `hypodontia`
 
