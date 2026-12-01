@@ -88,7 +88,7 @@ docker run -p 8000:8000 -e MODEL_DRIVE_ID=<your file id> oral-disease-api
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export MODEL_DRIVE_ID=<your file id>
+export MODEL_DRIVE_ID=<1PMZpiT6D1Pk0a-Em4ZlCkWGe_dT6pMz5>
 uvicorn app.main:app --reload
 ```
 
