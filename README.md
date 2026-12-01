@@ -8,7 +8,7 @@ A web app and REST API that classifies oral photos into **6 conditions** using a
 ---
 
 ## Screenshot
-![App screenshot](docs/app.png)
+![App screenshot](docs/oral-disease-classification-app-demo.mp4)
 
 > ⚠️ **Disclaimer:** This project is for educational and research purposes only. It is **not** a medical device and does not provide a medical diagnosis. Always consult a qualified dentist or physician.
 
